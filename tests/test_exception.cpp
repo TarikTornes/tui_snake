@@ -4,6 +4,8 @@
 #include <string>
 #include "exceptions.hpp"
 
+using namespace snake;
+
 static void test_game_over() {
     bool caught = false;
     try {
