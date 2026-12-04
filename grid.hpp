@@ -1,43 +1,56 @@
 #pragma once
-#include "helper.hpp"
-#include <unordered_set>
-#include <iostream>
+#include "types.hpp"
+#include "exceptions.hpp"
+#include <vector>
 
-#define MAP_RATIO 0.8 // in percent of the current terminal size
+namespace snake {
 
-// (N)orth, (E)ast, (S)outh, (W)est
-enum Action {
-    N, E, S, W
-};
-
-enum GameState {
-    Running, Finished
-};
+    template<typename T>
+    class Grid {
+        int width;
+        int height;
+        std::vector<T> cells;
 
 
-class World {
+    public:
 
-    Frame map;
-    TermSize ts;
-    int width;
-    int height;
-    int padding_width;
-    int padding_height;
-    std::unordered_set<pos> apples;
-    int score;
-    int wall_thickness;
+        Grid(int w, int h, T const & fill) : 
+            width(w), 
+            height(h),
+            cells(std::vector<T>(width * height, fill)) {}
 
-    static Frame make_map(int, int);
+        int get_width() const {return width;}
+        int get_height() const {return height;}
+
+        bool contains(Pos p) const {
+            if (p.x >= width || p.x < 0 || p.y >= height || p.y < 0) {
+                return false;
+            }
+            return true;
+        }
+
+        T& at(Pos p) {
+            if (this->contains(p)) {
+                return cells[p.y * width + p.x];
+            } else {
+                throw OutOfBounds(p);
+            }
+        }
+
+        T const & at(Pos p) const {
+            if (this->contains(p)) {
+                return cells[p.y * width + p.x];
+            } else {
+                throw OutOfBounds(p);
+            }
+        }
 
 
-public:
+        void fill(const T& value) {
 
-    explicit World(TermSize);
-
-    void draw();
-
-    void next_state(Action);
-
-    std::unordered_set<pos> const * get_apples();
-
-};
+            for (auto &c : cells) {
+                c = value;
+            }
+        }
+    };
+}

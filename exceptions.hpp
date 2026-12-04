@@ -19,46 +19,46 @@ namespace snake {
 
 
     class TerminalTooSmall : public TerminalError {
-        TermSize expected_, received_;
+        TermSize expected, received;
 
         public:
             TerminalTooSmall(TermSize expected, TermSize received) :
                 TerminalError("Terminal is too small to play snake!"),
-                expected_(expected),
-                received_(received) {};
-            TermSize expected() const {return expected_;}
-            TermSize received() const {return received_;}
+                expected(expected),
+                received(received) {};
+            TermSize get_expected() const {return expected;}
+            TermSize get_received() const {return received;}
     };
 
 
     class InvalidBoard : public GameError {
-        int width_, height_;
+        int width, height;
 
         public:
             InvalidBoard(int w, int h) :
                 GameError("invalid board size " + std::to_string(w) + "x" + std::to_string(h)),
-                width_(w),
-                height_(h) {};
-            int width() const {return width_;}
-            int height() const {return height_;}
+                width(w),
+                height(h) {};
+            int get_width() const {return width;}
+            int get_height() const {return height;}
     };
 
 
     class OutOfBounds : public GameError {
-        Pos pos_;
+        Pos pos;
         public:
-            explicit OutOfBounds(Pos p) : GameError("Out of bounds!"), pos_(p) {}
-            Pos pos() const { return pos_;}
+            explicit OutOfBounds(Pos p) : GameError("Out of bounds!"), pos(p) {}
+            Pos get_pos() const { return pos;}
     };
 
 
     class GameOver : public GameError {
-        int score_;
+        int score;
         public:
             GameOver(std::string const & reason, int score) :
                 GameError(reason),
-                score_(score) {}
-            int score() const {return score_;}
+                score(score) {}
+            int get_score() const {return score;}
     };
 
 }
