@@ -19,9 +19,9 @@ namespace snake {
             explicit Entity(char symbol);
             virtual ~Entity();
 
-            virtual std::string get_name() const ;
-            virtual void draw(Grid<char>& g) const;
-            virtual bool occupies(Pos p) const;
+            virtual std::string get_name() const = 0;
+            virtual void draw(Grid<char>& g) const = 0;
+            virtual bool occupies(Pos p) const = 0;
             char get_symbol() const;
     };
 
@@ -48,7 +48,7 @@ namespace snake {
         Pos pos;
 
     public:
-        Apple(Pos p, char glyph = '*');
+        Apple(Pos p, char glyph = 'x');
 
         virtual int value() const;
         Pos get_pos() const;

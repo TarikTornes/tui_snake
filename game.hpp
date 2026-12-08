@@ -2,14 +2,19 @@
 #include "types.hpp"
 #include "entity.hpp"
 #include "grid.hpp"
+#include "snake.hpp"
 #include <random>
 #include <vector>
+
+#define PROB_GOLDEN_APPLE 0.2
+
+
 namespace snake {
 
 
     class Game {
 
-        int widht, height;
+        int width, height;
         Grid<char> frame;
         Wall wall;
         Snake snake;

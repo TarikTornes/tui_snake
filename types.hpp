@@ -15,11 +15,6 @@ namespace snake {
     Pos operator+(const Pos& p, Direction d);
     Direction opposite(Direction);
 
-    struct TermSize { 
-        int height;
-        int width; 
-    };
-
     const double MAP_RATIO = 0.8;
     const int MIN_WIDTH = 20;
     const int MIN_HEIGHT = 10;

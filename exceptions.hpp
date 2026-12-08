@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <string>
 #include "types.hpp"
+#include "terminal.hpp"
 
 namespace snake {
 
