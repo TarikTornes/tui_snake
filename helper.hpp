@@ -1,9 +1,8 @@
-
+#include "terminal.hpp"
 #include <random>
 #include <vector>
+#include <thread>
 namespace snake {
 
-    template<typename T>
-    T const & random_choice(std::vector<T> const & v, std::mt19937& rng);
-
+    int wait_for_key(snake::Terminal& term);
 }

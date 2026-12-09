@@ -2,8 +2,8 @@ CXX = c++
 CXXFLAGS = -std=c++17 -Wall -Wextra -g -I.
 
 SRC = types.cpp
-GAME_SRC = $(SRC) terminal.cpp entity.cpp snake.cpp game.cpp renderer.cpp main.cpp
-HEADERS = types.hpp exceptions.hpp grid.hpp terminal.hpp entity.hpp snake.hpp game.hpp renderer.hpp
+GAME_SRC = $(SRC) helper.cpp terminal.cpp entity.cpp snake.cpp game.cpp renderer.cpp main.cpp
+HEADERS = types.hpp exceptions.hpp grid.hpp terminal.hpp entity.hpp snake.hpp game.hpp renderer.hpp helper.hpp
 
 build/snake: $(GAME_SRC) $(HEADERS)
 	mkdir -p build

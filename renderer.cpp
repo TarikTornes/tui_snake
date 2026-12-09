@@ -31,7 +31,6 @@ namespace snake {
             padding_score = 0;
         }
 
-        // "\033[H" moves the cursor home, "\033[K" clears the rest of a line
         std::string frame = "\033[H";
 
         /* --------------- UPPER PART OF SCREEN -----------------------*/
@@ -58,6 +57,58 @@ namespace snake {
         }
 
         std::cout << frame << std::flush;
+    }
+
+
+    void Renderer::render_centered(std::vector<std::string> const & lines) const {
+
+        int padding_height = (ts.height - static_cast<int>(lines.size())) / 2;
+        if (padding_height < 0) {
+            padding_height = 0;
+        }
+
+        std::string frame = "\033[2J\033[H";
+
+        /* --------------- UPPER PART OF SCREEN -----------------------*/
+
+        for (int i = 0; i < padding_height; i++) {
+            frame += '\n';
+        }
+
+        /* --------------- TEXT --------*/
+
+        for (std::string const & line : lines) {
+            int padding_width = (ts.width - static_cast<int>(line.size())) / 2;
+            if (padding_width < 0) {
+                padding_width = 0;
+            }
+            frame += std::string(padding_width, ' ') + line + '\n';
+        }
+
+        std::cout << frame << std::flush;
+    }
+
+
+    void Renderer::render_start() const {
+        render_centered({
+            "T U I   S N A K E",
+            "",
+            "Press Enter to start",
+            "q to quit"
+        });
+    }
+
+
+    void Renderer::render_game_over(std::string const & reason, int score, int golden) const {
+        render_centered({
+            "G A M E   O V E R",
+            "",
+            reason,
+            "Score: " + std::to_string(score),
+            "Golden apples: " + std::to_string(golden),
+            "",
+            "Enter: play again    q: quit"
+        });
     }
 
 }
