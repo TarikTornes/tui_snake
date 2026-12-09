@@ -21,12 +21,16 @@ namespace snake {
     Wall::Wall(int w, int h) : Entity('#') {
 
         for (int r = 0; r < h; r++) {
-            if (r >= 2 || r <= h-3) continue;
             for (int c = 0; c < w; c++) {
+                if( r < 2 || r > h-3) { 
+                    cells.push_back(Pos{c,r});
+                    continue;
+                }
 
-                if (c <= 2 || c >= w-3) continue;
-
-                cells.push_back(Pos{c,r});
+                if (c < 2 || c > w-3) {
+                    cells.push_back(Pos{c,r});
+                    continue;
+                }
             }
         }
     }

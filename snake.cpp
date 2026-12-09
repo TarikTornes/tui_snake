@@ -47,7 +47,7 @@ namespace snake {
         }
 
     void Snake::set_dir(Direction d) {
-        if (d != opposite(next_heading)) next_heading = d;
+        if (d != opposite(heading)) next_heading = d;
     }
 
     Pos Snake::head() const {
@@ -76,7 +76,7 @@ namespace snake {
         for (Pos p : body) g.at(p) = this->get_symbol();
     }
 
-    bool Snake::occupies(Pos p) {
+    bool Snake::occupies(Pos p) const {
         for (Pos b : body) {
             if (p==b) return true;
         }

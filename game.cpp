@@ -3,6 +3,7 @@
 #include "grid.hpp"
 #include "exceptions.hpp"
 #include <algorithm>
+#include <exception>
 #include <random>
 #include <typeinfo>
 
@@ -55,10 +56,23 @@ namespace snake {
         }
     }
 
+    std::vector<Entity*> Game::objects() {
+
+        std::vector<Entity*> obj = {};
+
+        obj.push_back(&wall);
+
+        for (Apple* a : apples_) {
+            obj.push_back(a);
+        }
+        return obj;
+    }
+
 
     void Game::step() {
 
         Pos next = snake.next_head();
+        bool eaten = false;
 
         std::vector<Entity*> obstacles = objects();
 
@@ -80,12 +94,17 @@ namespace snake {
             }
 
             apples_.erase(std::find(apples_.begin(), apples_.end(), a));
+            eaten = true;
             delete a;
-            spawn_apple();
             break;
         }
 
         snake.advance();
+
+        if (eaten) {
+            spawn_apple();
+        }
+
 
         if (snake.eats_itself()) {
             throw GameOver("You bit yourself!", score);
@@ -107,6 +126,7 @@ namespace snake {
             case 's': snake.set_dir(Down);  break;
             case 'a': snake.set_dir(Left);  break;
             case 'd': snake.set_dir(Right); break;
+            case 'q': throw std::exception();
             default: break;
         }
     }

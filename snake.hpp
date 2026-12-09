@@ -24,7 +24,7 @@ namespace snake {
         bool eats_itself() const;
         std::string get_name() const;
         void draw(Grid<char>& g) const;
-        bool occupies(Pos p);
+        bool occupies(Pos p) const;
         void grow(int n);
         void advance();
     };
