@@ -56,7 +56,7 @@ namespace snake {
     }
 
 
-    Apple::Apple(Pos p, char glyph) : pos(p), Entity(glyph) {}
+    Apple::Apple(Pos p, char glyph) : Entity(glyph), pos(p) {}
 
     int Apple::value() const { return 1; }
 
@@ -71,7 +71,7 @@ namespace snake {
 
 
 
-    GoldenApple::GoldenApple(Pos p) : Apple(p, 'X') {}
+    GoldenApple::GoldenApple(Pos p) : Apple(p, '$') {}
 
     int GoldenApple::value() const { return 5;}
 

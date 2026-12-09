@@ -21,7 +21,6 @@ int main() {
             throw snake::TerminalTooSmall(snake::TermSize{snake::MIN_HEIGHT,snake::MIN_WIDTH}, ts);
         }
 
-        unsigned rnd_seed = std::random_device()();
 
 
         snake::Renderer renderer(ts);
@@ -30,16 +29,15 @@ int main() {
         if (wait_for_key(term) == 'q') return 0;
 
         while (1) {
+            unsigned rnd_seed = std::random_device()();
             snake::Game game(w,h,rnd_seed);
             try {
                 while (1) {
 
 
                     int k;
-                    int last = -1;
 
                     while ((k = term.read_key()) != -1) {
-                        last = k;
                         game.handle_key(k);
                     }
 

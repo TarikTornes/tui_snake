@@ -10,41 +10,42 @@
 namespace snake {
 
     Snake::Snake(Pos start, int len, Direction dir)
-        : heading(dir),
+        : Entity('o'),
+        heading(dir),
         next_heading(dir),
-        remaining_growth(0),
-        Entity('o') {
+        remaining_growth(0) 
+    {
 
-            if(dir == Right) {
-                if (len > start.x) throw GameError("Snake too long");
+        if(dir == Right) {
+            if (len > start.x) throw GameError("Snake too long");
 
-                for (int i = 0; i < len; i++) {
-                    body.push_back(Pos{start.x - i, start.y});
-                }
-            }
-
-            if(dir == Left) {
-                if (len > MIN_WIDTH - start.x) throw GameError("Snake too long");
-
-                for (int i = 0; i < len; i++) {
-                    body.push_back(Pos{start.x + i, start.y});
-                }
-            }
-            if(dir == Down) {
-                if (len > start.y) throw GameError("Snake too long");
-
-                for (int i = 0; i < len; i++) {
-                    body.push_back(Pos{start.x, start.y - i});
-                }
-            }
-            if(dir == Up) {
-                if (len > MIN_HEIGHT - start.y) throw GameError("Snake too long");
-
-                for (int i = 0; i < len; i++) {
-                    body.push_back(Pos{start.x, start.y + i});
-                }
+            for (int i = 0; i < len; i++) {
+                body.push_back(Pos{start.x - i, start.y});
             }
         }
+
+        if(dir == Left) {
+            if (len > MIN_WIDTH - start.x) throw GameError("Snake too long");
+
+            for (int i = 0; i < len; i++) {
+                body.push_back(Pos{start.x + i, start.y});
+            }
+        }
+        if(dir == Down) {
+            if (len > start.y) throw GameError("Snake too long");
+
+            for (int i = 0; i < len; i++) {
+                body.push_back(Pos{start.x, start.y - i});
+            }
+        }
+        if(dir == Up) {
+            if (len > MIN_HEIGHT - start.y) throw GameError("Snake too long");
+
+            for (int i = 0; i < len; i++) {
+                body.push_back(Pos{start.x, start.y + i});
+            }
+        }
+    }
 
     void Snake::set_dir(Direction d) {
         if (d != opposite(heading)) next_heading = d;

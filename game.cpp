@@ -81,15 +81,16 @@ namespace snake {
 
             if (!e->occupies(next)) continue;
 
-            if (e->get_name() == "Wall") {
+            Apple* a = dynamic_cast<Apple*>(e);
+
+            // we check oif we ahve eaten an apple
+            if (a == nullptr) {
                 throw GameOver("You hit the " + e->get_name() + "!", score);
             }
 
-            Apple* a = dynamic_cast<Apple*>(e);
-
             score += a->value();
             snake.grow(1);
-            if (e->get_name() == "GoldenApple") {
+            if (typeid(*a) == typeid(GoldenApple)) {
                 ++golden_eaten;
             }
 
