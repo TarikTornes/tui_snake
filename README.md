@@ -45,6 +45,18 @@ wall or bites itself.
 
 ## Project structure
 
+```
+.
+├── include/    headers (.hpp)
+├── src/        sources (.cpp)
+├── tests/      unit tests
+├── build/      build output (not tracked)
+├── Makefile
+└── README.md
+```
+
+Each module has a header in `include/` and, if needed, a source in `src/`:
+
 | File                  | Role                                             |
 |-----------------------|--------------------------------------------------|
 | `main.cpp`            | Entry point and main game loop                   |
